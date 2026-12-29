@@ -1,0 +1,1 @@
+MediaPipe Tasks Vision 0.10.21 (npm `@mediapipe/tasks-vision`) e os modelos `selfie_multiclass_256x256` e `pose_landmarker_lite`, do Google, sem alteração. Biblioteca sob licença Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0

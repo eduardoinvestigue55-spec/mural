@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#151417">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mural">
+<title>Mural</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/180.png">
+<link rel="icon" href="icones/192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<main id="inicio" class="tela ativa">
+  <header class="marca"><h1>Mural</h1><p>Suas fotos ficam só neste aparelho.</p></header>
+  <div class="entradas">
+    <button class="entrada" data-ir="colagem"><span class="fig fig-colagem"><i></i><i></i><i></i></span><span><b>Colagem</b><small>Junte até 12 fotos em uma só</small></span></button>
+    <button class="entrada" data-ir="antes"><span class="fig fig-antes"><i></i><i></i></span><span><b>Antes e depois</b><small>Duas fotos, já com as legendas</small></span></button>
+    <button class="entrada" data-ir="editar"><span class="fig fig-editar"><i></i></span><span><b>Melhorar foto</b><small>Efeitos de um toque e bronzeado</small></span></button>
+  </div>
+</main>
+
+<section id="colagem" class="tela">
+  <header class="barra"><button data-voltar>Voltar</button><h2>Colagem</h2><button class="forte" id="colSalvar">Salvar</button></header>
+  <div class="palco" id="colPalco"><canvas id="colCanvas" aria-label="Sua colagem"></canvas></div>
+  <p class="dica" id="colDica"></p>
+  <div class="painel" id="colPainel">
+    <div class="faixa" id="colAcoes" hidden>
+      <button data-a="trocar">Trocar foto</button><button data-a="editar">Editar</button><button data-a="mover">Mudar de lugar</button><button data-a="girar">Girar</button><button data-a="espelhar">Espelhar</button><button data-a="remover">Remover</button><button data-a="ok" class="forte">Pronto</button>
+    </div>
+    <div id="colAbas">
+      <div class="conteudo">
+        <div data-aba="modelos"><div class="faixa" id="colFormatos"></div><div class="faixa modelos" id="colModelos"></div></div>
+        <div data-aba="moldura" hidden>
+          <label class="regua">Borda<input type="range" id="colBorda" min="0" max="60" value="16"></label>
+          <label class="regua">Cantos<input type="range" id="colCanto" min="0" max="100" value="0"></label>
+          <div class="faixa cores" id="colCores"></div>
+        </div>
+        <div data-aba="texto" hidden>
+          <label class="campo">Título do mural<input type="text" id="colTitulo" maxlength="60" placeholder="Ex.: Aniversário da vovó" autocomplete="off"></label>
+          <label class="campo linha"><input type="checkbox" id="colLegendas"> Legendas nas fotos</label>
+          <div id="colTextos"></div>
+        </div>
+      </div>
+      <nav class="abas"><button data-para="modelos" class="on">Modelos</button><button data-para="moldura">Moldura</button><button data-para="texto">Texto</button><button id="colMais">+ Fotos</button></nav>
+    </div>
+  </div>
+</section>
+
+<section id="editor" class="tela">
+  <header class="barra"><button data-voltar>Voltar</button><button id="edComparar" class="comparar">Segure para ver a original</button><button class="forte" id="edSalvar">Salvar</button></header>
+  <div class="palco" id="edPalco"><div id="edZoom"><canvas id="edCanvas" aria-label="Sua foto"></canvas></div><div id="edEspera" class="espera" hidden><span></span><progress max="1" value="0"></progress></div></div>
+  <p class="dica" id="edDica" role="status"></p>
+  <div class="painel">
+    <div class="conteudo">
+      <div data-aba="efeitos">
+        <label class="regua" id="edForcaL">Força<input type="range" id="edForca" min="0" max="100" value="80"></label>
+        <div class="faixa efeitos" id="edEfeitos"></div>
+      </div>
+      <div data-aba="bronze" hidden>
+        <div class="faixa" id="edPartes"></div>
+        <label class="regua">Bronzeado<input type="range" id="edTan" min="0" max="100" value="40"></label>
+        <div class="faixa" id="edTons"></div>
+        <div class="faixa" id="edPinceis"></div>
+        <label class="regua" id="edRaioL" hidden>Pincel<input type="range" id="edRaio" min="8" max="90" value="34"></label>
+      </div>
+    </div>
+    <nav class="abas"><button data-para="efeitos" class="on">Efeitos</button><button data-para="bronze">Bronzeado</button><button id="edAntesDepois">Antes e depois</button></nav>
+  </div>
+</section>
+
+<section id="resultado" class="tela">
+  <header class="barra"><button data-voltar>Voltar</button><h2>Pronta</h2><button id="resInicio">Início</button></header>
+  <div class="palco"><img id="resImg" alt="Foto pronta"></div>
+  <p class="dica" id="resDica"></p>
+  <div class="painel fim"><button class="principal" id="resSalvar">Salvar foto</button></div>
+</section>
+
+<input type="file" id="arquivos" accept="image/*" multiple hidden>
+<div id="aviso" role="alert"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
