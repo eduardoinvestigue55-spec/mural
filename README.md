@@ -10,7 +10,9 @@ As fotos são processadas no aparelho; não há servidor nem envio de imagem.
 - `js/colagem.js`: gera os modelos para 1 a 12 fotos e ordena pelos que menos cortam.
 - `js/efeitos.js`: a lista de efeitos. Cada um mede a foto e decide os ajustes.
 - `js/motor.js`: desenha efeitos e bronzeado na placa de vídeo (WebGL2).
-- `js/pele.js`: acha a pele, separa as partes do corpo, pincel e toque.
+- `js/pele.js`: acha a pele, separa as partes do corpo, pincel, toque, voltar e avançar.
+- `js/rosto.js`: acha os rostos; opções de retoque, maquiagem, cabelo e brincadeiras.
+- `js/fotos.js`: abre e salva no tamanho original (até 24 MP), em Display P3 quando o aparelho aceita, e leva data e câmera sem a localização.
 
 ## Cuidados
 - MediaPipe preso na versão 0.10.21: a 1.5.0 tem endereço de registro de uso do Google. Conferir antes de atualizar.

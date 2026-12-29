@@ -69,3 +69,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;heigh
 #aviso.on{opacity:1}
 @media (max-height:640px){.conteudo{min-height:120px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* versão 3: ícones, Rosto e setas */
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;pointer-events:none}
+.abas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;min-height:58px;border-radius:14px}
+.abas .on{color:var(--cor);font-weight:600}
+.segmento>button{flex:1 0 auto;min-height:40px;padding:0 12px}
+.fig-rosto{background:#8c5a4a}.fig-rosto i{border-radius:50% 50% 48% 48%;margin:16px 19px 10px;background:#f3cdb0;box-shadow:0 -9px 0 3px #4b2f2b}
+#edSetas{position:absolute;right:14px;bottom:14px;display:flex;gap:2px;background:#1f1d22e6;border-radius:999px;padding:3px}
+#edSetas button{width:50px;height:48px;padding:0;display:grid;place-items:center;border-radius:999px}
+#edSetas button:active{background:var(--alto)}
+.info{margin:0;padding:8px 16px 0;text-align:center;font-size:15px;flex:none}.info b{display:block;font-weight:600}.info span{color:var(--fraco);font-size:14px}
+@media (max-height:740px){.entrada{padding:12px}.marca{margin-bottom:18px}.fig{width:60px;height:60px}.fig-rosto i{margin:14px 16px 8px}}

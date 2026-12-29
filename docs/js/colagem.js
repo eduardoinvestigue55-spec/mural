@@ -1,4 +1,4 @@
-import {$,avisar,escolher,abrirVarias,novoCanvas,reduzir} from './fotos.js';
+import {$,avisar,escolher,abrirVarias,novoCanvas,reduzir,ctx} from './fotos.js';
 import {abrirEditor,entregar,ocupar} from './app.js';
 
 export const MAX=12;
@@ -118,18 +118,18 @@ export function iniciar(cs,leg){
   fotos=cs.map(novaFoto);legendas=leg?[...leg]:[];comLegenda=!!leg;titulo='';$('#colTitulo').value='';movendo=false;reorganizar();
 }
 const transformar=(f,fn)=>{const c=fn(f.c);Object.assign(f,novaFoto(c))};
-function girar(c){const n=novoCanvas(c.height,c.width),x=n.getContext('2d');x.translate(n.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);return n}
-function espelhar(c){const n=novoCanvas(c.width,c.height),x=n.getContext('2d');x.translate(n.width,0);x.scale(-1,1);x.drawImage(c,0,0);return n}
+function girar(c){const n=novoCanvas(c.height,c.width),x=ctx(n);x.translate(n.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);return n}
+function espelhar(c){const n=novoCanvas(c.width,c.height),x=ctx(n);x.translate(n.width,0);x.scale(-1,1);x.drawImage(c,0,0);return n}
 
 export function montar(){
-  cv=$('#colCanvas');cx=cv.getContext('2d');telaCores();
+  cv=$('#colCanvas');cx=ctx(cv);telaCores();
   $('#colBorda').oninput=e=>{borda=+e.target.value;desenhar()};
   $('#colCanto').oninput=e=>{canto=+e.target.value;desenhar()};
   $('#colTitulo').oninput=e=>{titulo=e.target.value.trim();desenhar()};
   $('#colLegendas').onchange=e=>{comLegenda=e.target.checked;telaTextos();desenhar()};
   $('#colMais').onclick=async()=>{
     const vagas=MAX-fotos.length;if(!vagas)return avisar(`O máximo é ${MAX} fotos.`);
-    const n=await abrirVarias((await escolher(true)).slice(0,vagas),2400);
+    const n=await abrirVarias((await escolher(true)).slice(0,vagas),fotos.length<4?3200:2400);
     if(n.length){fotos.push(...n.map(novaFoto));reorganizar()}
   };
   $('#colAcoes').onclick=async e=>{
@@ -140,13 +140,13 @@ export function montar(){
     if(a==='espelhar')transformar(f,espelhar);
     if(a==='mover')movendo=!movendo;
     if(a==='remover'&&fotos.length>1){fotos.splice(sel,1);legendas.splice(sel,1);return reorganizar()}
-    if(a==='trocar'){const [n]=await abrirVarias((await escolher(false)).slice(0,1),2400);if(n)Object.assign(f,novaFoto(n))}
-    if(a==='editar')return abrirEditor(f.c,c=>{f.c=reduzir(c,c.width,c.height,2400);desenhar()});
+    if(a==='trocar'){const [n]=await abrirVarias((await escolher(false)).slice(0,1),fotos.length<=4?4096:2400);if(n)Object.assign(f,novaFoto(n))}
+    if(a==='editar')return abrirEditor(f.c,c=>{f.c=reduzir(c,c.width,c.height,fotos.length<=4?4096:3200);desenhar()});
     telaSel();
   };
   $('#colSalvar').onclick=e=>ocupar(e.target,async()=>{
-    const k=2160/Math.min(formato[1],formato[2]),c=novoCanvas(formato[1]*k,formato[2]*k);
-    pintar(c.getContext('2d'),c.width,c.height,true);await entregar(c);c.width=c.height=0;
+    const k=Math.sqrt(16e6/(formato[1]*formato[2])),c=novoCanvas(formato[1]*k,formato[2]*k);
+    pintar(ctx(c),c.width,c.height,true);await entregar(c);c.width=c.height=0;
   });
   // Toques: um dedo move, dois aproximam, toque curto seleciona.
   const dedos=new Map;let alvo=-1,andou=0,d0=0;

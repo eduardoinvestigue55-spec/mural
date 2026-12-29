@@ -17,6 +17,18 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<svg hidden><defs>
+<symbol id="i-efeitos" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+<symbol id="i-rosto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.8v.6M15.500 9.800v.6M8.300 14.300c1 1.500 2.300 2.200 3.700 2.200s2.700-.7 3.700-2.200"/></symbol>
+<symbol id="i-par" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M12 3v18"/></symbol>
+<symbol id="i-grade" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><path d="M11 3.500v17M11 12h9.500"/></symbol>
+<symbol id="i-moldura" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.500"/><rect x="7.500" y="7.500" width="9" height="9" rx="1"/></symbol>
+<symbol id="i-texto" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9.500 19h5"/></symbol>
+<symbol id="i-mais" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></symbol>
+<symbol id="i-voltar" viewBox="0 0 24 24"><path d="M8.500 5L4 9.500 8.500 14M4.500 9.500H14a5 5 0 010 10h-3"/></symbol>
+<symbol id="i-avancar" viewBox="0 0 24 24"><path d="M15.500 5L20 9.500 15.500 14M19.500 9.500H10a5 5 0 000 10h3"/></symbol>
+</defs></svg>
 
 <main id="inicio" class="tela ativa">
   <header class="marca"><h1>Mural</h1><p>Suas fotos ficam só neste aparelho.</p></header>
@@ -24,6 +36,7 @@
     <button class="entrada" data-ir="colagem"><span class="fig fig-colagem"><i></i><i></i><i></i></span><span><b>Colagem</b><small>Junte até 12 fotos em uma só</small></span></button>
     <button class="entrada" data-ir="antes"><span class="fig fig-antes"><i></i><i></i></span><span><b>Antes e depois</b><small>Duas fotos, já com as legendas</small></span></button>
     <button class="entrada" data-ir="editar"><span class="fig fig-editar"><i></i></span><span><b>Melhorar foto</b><small>Efeitos de um toque e bronzeado</small></span></button>
+    <button class="entrada" data-ir="rosto"><span class="fig fig-rosto"><i></i></span><span><b>Rosto e cabelo</b><small>Suavizar linhas, maquiagem, cor do cabelo e brincadeiras</small></span></button>
   </div>
 </main>
 
@@ -49,20 +62,25 @@
           <div id="colTextos"></div>
         </div>
       </div>
-      <nav class="abas"><button data-para="modelos" class="on">Modelos</button><button data-para="moldura">Moldura</button><button data-para="texto">Texto</button><button id="colMais">+ Fotos</button></nav>
+      <nav class="abas"><button data-para="modelos" class="on"><svg class="ic" aria-hidden="true"><use href="#i-grade"/></svg>Modelos</button><button data-para="moldura"><svg class="ic" aria-hidden="true"><use href="#i-moldura"/></svg>Moldura</button><button data-para="texto"><svg class="ic" aria-hidden="true"><use href="#i-texto"/></svg>Texto</button><button id="colMais"><svg class="ic" aria-hidden="true"><use href="#i-mais"/></svg>Mais fotos</button></nav>
     </div>
   </div>
 </section>
 
 <section id="editor" class="tela">
-  <header class="barra"><button data-voltar>Voltar</button><button id="edComparar" class="comparar">Segure para ver a original</button><button class="forte" id="edSalvar">Salvar</button></header>
-  <div class="palco" id="edPalco"><div id="edZoom"><canvas id="edCanvas" aria-label="Sua foto"></canvas></div><div id="edEspera" class="espera" hidden><span></span><progress max="1" value="0"></progress></div></div>
+  <header class="barra"><button data-voltar>Voltar</button><button id="edComparar" class="comparar">Segure: original</button><button class="forte" id="edSalvar">Salvar</button></header>
+  <div class="palco" id="edPalco"><div id="edZoom"><canvas id="edCanvas" aria-label="Sua foto"></canvas></div><div id="edEspera" class="espera" hidden><span></span><progress max="1" value="0"></progress></div><div id="edSetas" hidden><button id="edVoltar" aria-label="Voltar um passo"><svg class="ic" aria-hidden="true"><use href="#i-voltar"/></svg></button><button id="edAvancar" aria-label="Avançar um passo"><svg class="ic" aria-hidden="true"><use href="#i-avancar"/></svg></button></div></div>
   <p class="dica" id="edDica" role="status"></p>
   <div class="painel">
     <div class="conteudo">
       <div data-aba="efeitos">
         <label class="regua" id="edForcaL">Força<input type="range" id="edForca" min="0" max="100" value="80"></label>
         <div class="faixa efeitos" id="edEfeitos"></div>
+      </div>
+      <div data-aba="rosto" hidden>
+        <div class="faixa segmento" id="edGrupos"></div>
+        <label class="regua"><span id="edIntensN">Força</span><input type="range" id="edIntens" min="0" max="100" value="80"></label>
+        <div class="faixa efeitos" id="edRostos"></div>
       </div>
       <div data-aba="bronze" hidden>
         <div class="faixa" id="edPartes"></div>
@@ -72,13 +90,14 @@
         <label class="regua" id="edRaioL" hidden>Pincel<input type="range" id="edRaio" min="8" max="90" value="34"></label>
       </div>
     </div>
-    <nav class="abas"><button data-para="efeitos" class="on">Efeitos</button><button data-para="bronze">Bronzeado</button><button id="edAntesDepois">Antes e depois</button></nav>
+    <nav class="abas"><button data-para="efeitos" class="on"><svg class="ic" aria-hidden="true"><use href="#i-efeitos"/></svg>Efeitos</button><button data-para="rosto"><svg class="ic" aria-hidden="true"><use href="#i-rosto"/></svg>Rosto</button><button data-para="bronze"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg>Bronzeado</button><button id="edAntesDepois"><svg class="ic" aria-hidden="true"><use href="#i-par"/></svg>Antes e depois</button></nav>
   </div>
 </section>
 
 <section id="resultado" class="tela">
   <header class="barra"><button data-voltar>Voltar</button><h2>Pronta</h2><button id="resInicio">Início</button></header>
   <div class="palco"><img id="resImg" alt="Foto pronta"></div>
+  <p class="info"><b id="resInfo"></b><span id="resOrig"></span></p>
   <p class="dica" id="resDica"></p>
   <div class="painel fim"><button class="principal" id="resSalvar">Salvar foto</button></div>
 </section>
